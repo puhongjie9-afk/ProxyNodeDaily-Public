@@ -182,6 +182,8 @@ def test_exit(uri: str, binary: str) -> dict:
                     proc.wait(timeout=2)
                 except subprocess.TimeoutExpired:
                     proc.kill()
+    except Exception:
+        return {"status": "unsupported"}
 
 def classify_ips(results: list[dict]) -> dict:
     records = [x for x in results if x.get("status") == "exit_obtained"]
