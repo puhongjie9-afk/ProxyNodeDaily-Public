@@ -221,7 +221,7 @@ def classify_ips(results: list[dict]) -> dict:
     }
     return stats, metadata
 
-def main() -> None
+def main() -> None:
     summary_path = Path("summary.json")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     nodes = [x.strip() for x in Path("subscription.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
