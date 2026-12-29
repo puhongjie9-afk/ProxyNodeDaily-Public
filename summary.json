@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-29T12:11:12.642412+00:00",
+  "checked_at_utc": "2026-12-29T12:17:37.386266+00:00",
   "source_count": 2,
   "successful_sources": 2,
   "node_count": 187,
@@ -9,7 +9,15 @@
     "vless",
     "vmess"
   ],
-  "connectivity_tested": false,
+  "connectivity": {
+    "tested": true,
+    "method": "TCP port reachability only; proxy authentication and traffic were not tested",
+    "tested_nodes": 187,
+    "reachable_nodes": 184,
+    "unreachable_nodes": 3,
+    "unsupported_nodes": 0,
+    "timeout_seconds": 3
+  },
   "sources": [
     {
       "name": "haiwanai-free-nodes",
@@ -22,5 +30,5 @@
       "node_count": 30
     }
   ],
-  "note": "Public subscription data collected and deduplicated; node connectivity was not tested."
+  "note": "Reachability means only that a TCP connection to the proxy server port succeeded; it does not guarantee usable proxy service."
 }
