@@ -28,11 +28,17 @@ def get_singbox() -> str:
     existing = shutil.which("sing-box")
     if existing:
         return existing
-    release = requests.get(API, timeout=20, headers={"Accept": "application/vnd.github+json"}).json()
+    release_response = requests.get(API, timeout=20, headers={"Accept": "application/vnd.github+json"})
+    release_response.raise_for_status()
+    release = release_response.json()
     assets = release.get("assets", [])
-    asset = next((a for a in assets if a.get("name", "").endswith("linux-amd64.tar.gz") and "sing-box-" in a.get("name", "")), None)
+    asset = next((a for a in assets
+                  if "linux-amd64" in a.get("name", "").lower()
+                  and a.get("name", "").lower().endswith(".tar.gz")
+                  and "sing-box-" in a.get("name", "")), None)
     if not asset:
-        raise RuntimeError("Could not locate the sing-box Linux amd64 release asset")
+        names = [a.get("name", "") for a in assets]
+        raise RuntimeError("Could not locate Linux amd64 tar.gz asset; assets=" + ", ".join(names[:20]))
     with tempfile.TemporaryDirectory() as td:
         archive = Path(td) / "sing-box.tar.gz"
         with requests.get(asset["browser_download_url"], stream=True, timeout=60) as response:
