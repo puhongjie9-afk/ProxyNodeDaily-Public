@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-29T12:17:37.386266+00:00",
+  "checked_at_utc": "2026-12-29T12:23:54.602533+00:00",
   "source_count": 2,
   "successful_sources": 2,
   "node_count": 187,
@@ -30,5 +30,23 @@
       "node_count": 30
     }
   ],
-  "note": "Reachability means only that a TCP connection to the proxy server port succeeded; it does not guarantee usable proxy service."
+  "note": "Reachability means only that a TCP connection to the proxy server port succeeded; it does not guarantee usable proxy service.",
+  "purity_check": {
+    "tested": 187,
+    "exit_ip_obtained": 149,
+    "proxy_start_failed": 0,
+    "traffic_failed": 38,
+    "unsupported": 0,
+    "ip_classification": {
+      "unique_exit_ips": 145,
+      "metadata_checked": 145,
+      "proxy_or_hosting_flagged": 124,
+      "mobile_network_flagged": 0,
+      "no_proxy_hosting_mobile_flags": 21,
+      "metadata_unavailable": 0,
+      "interpretation": "These are coarse IP-type flags only, not a blacklist, fraud, abuse, or residential-purity score."
+    },
+    "checked_at_utc": "2026-12-29T12:24:19.461939+00:00",
+    "warning": "A clean-looking IP classification does not prove a node is safe, private, residential, or free of abuse history."
+  }
 }
