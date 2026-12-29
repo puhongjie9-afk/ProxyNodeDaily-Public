@@ -210,7 +210,7 @@ def classify_ips(results: list[dict]) -> dict:
             mobile += 1
         else:
             no_flags += 1
-    return {
+    stats = {
         "unique_exit_ips": len(ips),
         "metadata_checked": len(metadata),
         "proxy_or_hosting_flagged": high,
@@ -227,14 +227,28 @@ def main() -> None:
     binary = get_singbox()
     results = []
     with ThreadPoolExecutor(max_workers=12) as pool:
-        futures = [pool.submit(test_exit, node, binary) for node in nodes]
-        for future in as_completed(futures):
-            results.append(future.result())
+        future_nodes = {pool.submit(test_exit, node, binary): node for node in nodes}
+        for future in as_completed(future_nodes):
+            results.append({**future.result(), "node": future_nodes[future]})
     counts = {}
     for item in results:
         counts[item["status"]] = counts.get(item["status"], 0) + 1
-    purity = classify_ips(results)
+    purity, metadata = classify_ips(results)
+    # Keep exactly one node for each distinct exit IP with no proxy, hosting, or mobile flags.
+    retained = []
+    retained_ips = set()
+    for item in results:
+        ip = item.get("ip")
+        meta = metadata.get(ip) if ip else None
+        if not meta or meta.get("proxy") or meta.get("hosting") or meta.get("mobile"):
+            continue
+        if ip not in retained_ips:
+            retained.append(item["node"])
+            retained_ips.add(ip)
+    Path("subscription.txt").write_text("\\n".join(retained) + ("\\n" if retained else ""), encoding="utf-8")
     summary["purity_check"] = {
+        "retained_nodes": len(retained),
+        "retained_unique_exit_ips": len(retained_ips),
         "tested": len(nodes),
         "exit_ip_obtained": counts.get("exit_obtained", 0),
         "proxy_start_failed": counts.get("proxy_start_failed", 0),
@@ -250,7 +264,9 @@ def main() -> None:
         "proxy_start_failed": counts.get("proxy_start_failed", 0),
         "traffic_failed": counts.get("traffic_failed", 0),
         "unsupported": counts.get("unsupported", 0),
-        "ip_classification": purity
+        "ip_classification": purity,
+        "retained_nodes": len(retained),
+        "retained_unique_exit_ips": len(retained_ips)
     }, ensure_ascii=False))
 
 if __name__ == "__main__":
