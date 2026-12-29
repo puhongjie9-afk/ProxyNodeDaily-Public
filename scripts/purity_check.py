@@ -219,8 +219,9 @@ def classify_ips(results: list[dict]) -> dict:
         "metadata_unavailable": unknown,
         "interpretation": "These are coarse IP-type flags only, not a blacklist, fraud, abuse, or residential-purity score."
     }
+    return stats, metadata
 
-def main() -> None:
+def main() -> None
     summary_path = Path("summary.json")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     nodes = [x.strip() for x in Path("subscription.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
