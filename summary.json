@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-12-29T12:11:12.642412+00:00",
+  "source_count": 2,
+  "successful_sources": 2,
+  "node_count": 187,
+  "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+  ],
+  "connectivity_tested": false,
+  "sources": [
+    {
+      "name": "haiwanai-free-nodes",
+      "status": "ok",
+      "node_count": 157
+    },
+    {
+      "name": "735754647-free-nodes",
+      "status": "ok",
+      "node_count": 30
+    }
+  ],
+  "note": "Public subscription data collected and deduplicated; node connectivity was not tested."
+}
