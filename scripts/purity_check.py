@@ -246,6 +246,8 @@ def main() -> None:
             retained.append(item["node"])
             retained_ips.add(ip)
     Path("subscription.txt").write_text("\n".join(retained) + ("\n" if retained else ""), encoding="utf-8")
+    summary["original_node_count"] = len(nodes)
+    summary["node_count"] = len(retained)
     summary["purity_check"] = {
         "retained_nodes": len(retained),
         "retained_unique_exit_ips": len(retained_ips),
