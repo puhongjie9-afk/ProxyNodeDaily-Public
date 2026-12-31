@@ -1,19 +1,20 @@
 {
-  "checked_at_utc": "2026-12-30T11:45:13.277472+00:00",
+  "checked_at_utc": "2026-12-31T12:08:21.547324+00:00",
   "source_count": 2,
   "successful_sources": 2,
-  "node_count": 0,
+  "node_count": 14,
   "protocols": [
     "ss",
+    "trojan",
     "vless",
     "vmess"
   ],
   "connectivity": {
     "tested": true,
     "method": "TCP port reachability only; proxy authentication and traffic were not tested",
-    "tested_nodes": 204,
-    "reachable_nodes": 185,
-    "unreachable_nodes": 19,
+    "tested_nodes": 123,
+    "reachable_nodes": 122,
+    "unreachable_nodes": 1,
     "unsupported_nodes": 0,
     "timeout_seconds": 3
   },
@@ -21,34 +22,34 @@
     {
       "name": "haiwanai-free-nodes",
       "status": "ok",
-      "node_count": 160
+      "node_count": 110
     },
     {
       "name": "735754647-free-nodes",
       "status": "ok",
-      "node_count": 44
+      "node_count": 13
     }
   ],
   "note": "Reachability means only that a TCP connection to the proxy server port succeeded; it does not guarantee usable proxy service.",
-  "original_node_count": 204,
+  "original_node_count": 123,
   "purity_check": {
-    "retained_nodes": 0,
-    "retained_unique_exit_ips": 0,
-    "tested": 204,
-    "exit_ip_obtained": 163,
+    "retained_nodes": 14,
+    "retained_unique_exit_ips": 14,
+    "tested": 123,
+    "exit_ip_obtained": 115,
     "proxy_start_failed": 0,
-    "traffic_failed": 41,
+    "traffic_failed": 8,
     "unsupported": 0,
     "ip_classification": {
-      "unique_exit_ips": 149,
-      "metadata_checked": 0,
-      "proxy_or_hosting_flagged": 0,
+      "unique_exit_ips": 113,
+      "metadata_checked": 113,
+      "proxy_or_hosting_flagged": 99,
       "mobile_network_flagged": 0,
-      "no_proxy_hosting_mobile_flags": 0,
-      "metadata_unavailable": 149,
+      "no_proxy_hosting_mobile_flags": 14,
+      "metadata_unavailable": 0,
       "interpretation": "These are coarse IP-type flags only, not a blacklist, fraud, abuse, or residential-purity score."
     },
-    "checked_at_utc": "2026-12-30T11:46:39.427108+00:00",
+    "checked_at_utc": "2026-12-31T12:08:43.903628+00:00",
     "warning": "A clean-looking IP classification does not prove a node is safe, private, residential, or free of abuse history."
   }
 }
